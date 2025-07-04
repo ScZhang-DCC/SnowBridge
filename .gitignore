@@ -20,3 +20,6 @@ Thumbs.db
 
 # Log files
 *.log
+
+# BFG-Cleaner report files
+..bfg-report/
