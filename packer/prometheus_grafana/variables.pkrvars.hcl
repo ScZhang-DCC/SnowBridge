@@ -1,0 +1,5 @@
+aws_region        = "cn-northwest-1"
+instance_type      = "t2.medium"
+ssh_username       = "ec2-user"
+base_ami_filter    = "amzn2-ami-hvm-*-x86_64-gp2"
+ami_name           = "prometheus-grafana-{{timestamp}}"

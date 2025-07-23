@@ -4,8 +4,14 @@ variable "aws_region" {
   type        = string
 }
 
-variable "cloudprober_ami" {
-  description = "The AMI ID for the cloudprober EC2 instance."
+# variable "cloudprober_ami" {
+#   description = "The AMI ID for the cloudprober EC2 instance."
+#   type        = string
+# }
+# Note: Commented out because we now use data source to find the latest Packer-built AMI
+
+variable "cloudprober_ami_fallback" {
+  description = "Fallback AMI ID for the cloudprober EC2 instance if no custom AMI is found."
   type        = string
 }
 

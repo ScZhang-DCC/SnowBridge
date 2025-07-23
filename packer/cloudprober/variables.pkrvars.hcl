@@ -1,0 +1,5 @@
+aws_region     = "cn-northwest-1"
+instance_type  = "t2.medium"
+ssh_username   = "ec2-user"
+base_ami_filter = "al2023-ami-*-x86_64"
+ami_name       = "cloudprober-snowsql-{{timestamp}}"

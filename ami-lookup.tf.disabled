@@ -1,0 +1,23 @@
+# This file contains AMI lookup logic for custom Packer-built AMIs
+# Rename to ami-lookup.tf after building your first custom AMI
+
+# Find the latest CloudProber AMI built with Packer
+data "aws_ami" "cloudprober_custom" {
+  most_recent = true
+  owners      = ["self"]
+
+  filter {
+    name   = "name"
+    values = ["cloudprober-snowsql*"]
+  }
+
+  filter {
+    name   = "tag:Built_with"
+    values = ["packer"]
+  }
+}
+
+# Update the locals block in main.tf to:
+# locals {
+#   cloudprober_ami = data.aws_ami.cloudprober_custom.id
+# }
