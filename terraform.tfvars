@@ -1,11 +1,7 @@
 
 aws_region                       = "cn-northwest-1"
-# cloudprober_ami                  = "ami-0ae5c703d44441302"
-# Note: Commented out because we now use Packer-built AMI automatically detected by data source
-cloudprober_ami_fallback         = "ami-0ae5c703d44441302"
 cloudprober_instance_type        = "t2.medium"
 cloudprober_key_name             = "cloudprober"
-prometheus_grafana_ami           = "ami-08e173583e2ccd622"
 prometheus_grafana_instance_type = "t2.medium"
 prometheus_grafana_key_name      = "prometheus_grafana"
 lambda_function_name             = "trigger_calls_to_feishu_1"

@@ -4,16 +4,6 @@ variable "aws_region" {
   type        = string
 }
 
-# variable "cloudprober_ami" {
-#   description = "The AMI ID for the cloudprober EC2 instance."
-#   type        = string
-# }
-# Note: Commented out because we now use data source to find the latest Packer-built AMI
-
-variable "cloudprober_ami_fallback" {
-  description = "Fallback AMI ID for the cloudprober EC2 instance if no custom AMI is found."
-  type        = string
-}
 
 variable "cloudprober_instance_type" {
   description = "The instance type for the cloudprober EC2 instance."
@@ -25,10 +15,6 @@ variable "cloudprober_key_name" {
   type        = string
 }
 
-variable "prometheus_grafana_ami" {
-  description = "The AMI ID for the Prometheus/Grafana EC2 instance."
-  type        = string
-}
 
 variable "prometheus_grafana_instance_type" {
   description = "The instance type for the Prometheus/Grafana EC2 instance."
