@@ -169,7 +169,6 @@ All configuration is managed through `terraform.tfvars`:
 ### 其他组件
 - `lambda/feishu_alert.zip`: Lambda function code for Feishu notifications
 - `key-pairs/`: SSH密钥对存储
-- `ami-lookup.tf.disabled`: AMI自动查找配置(可选启用)
 
 ## Development Notes
 
@@ -191,30 +190,28 @@ All configuration is managed through `terraform.tfvars`:
 - Check `terraform output cloudprober_ami_source` to see current AMI source
 - After building the first Packer AMI, follow the steps below to enable auto-detection
 
-### Enabling Custom AMI Auto-Detection
-After building your first custom AMI with Packer:
+### 手动AMI管理模式（可选）
+如果需要切换到手动AMI管理而不是集成工作流：
 
-1. **Rename the AMI lookup file**:
-   ```bash
-   mv ami-lookup.tf.disabled ami-lookup.tf
-   ```
-
-2. **Update the locals block in main.tf**:
+1. **创建AMI查找配置**:
    ```hcl
-   locals {
-     cloudprober_ami = data.aws_ami.cloudprober_custom.id
+   # 创建 ami-lookup.tf 文件
+   data "aws_ami" "cloudprober_custom" {
+     most_recent = true
+     owners      = ["self"]
+     filter {
+       name   = "name"
+       values = ["cloudprober-snowsql*"]
+     }
+     filter {
+       name   = "tag:Built_with"
+       values = ["packer"]
+     }
    }
    ```
 
-3. **Update the output in outputs.tf**:
-   ```hcl
-   output "cloudprober_ami_source" {
-     description = "Source of the CloudProber AMI (custom or fallback)."
-     value       = "custom-packer-built"
-   }
-   ```
-
-4. **Run terraform plan/apply** to use the custom AMI
+2. **更新main.tf中的locals配置**使用手动查找的AMI
+3. **禁用packer-integration.tf**中的自动构建逻辑
 
 ## 🚀 集成工作流程
 

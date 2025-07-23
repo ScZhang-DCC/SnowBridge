@@ -85,7 +85,6 @@ snowbridge/
 ├── outputs.tf                    # 输出变量
 ├── terraform.tfvars              # 实际配置值
 ├── packer-integration.tf         # Packer与Terraform集成
-├── ami-lookup.tf.disabled        # AMI自动查找（可选）
 │
 ├── packer/                       # AMI构建配置
 │   ├── cloudprober/              # CloudProber AMI
