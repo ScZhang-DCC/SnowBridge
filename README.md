@@ -1,40 +1,40 @@
 # 🌨️ Snowbridge Monitoring Infrastructure
 
-一个基于Terraform + Packer的自动化监控基础设施项目，专为AWS中国区域设计，用于监控Snowflake数据平台的连接性和性能。
+An automated monitoring infrastructure project based on Terraform + Packer, designed specifically for AWS China region to monitor Snowflake data platform connectivity and performance.
 
-## 📋 项目概述
+## 📋 Project Overview
 
-本项目使用现代化的基础设施即代码(IaC)方法，自动构建和部署完整的监控堆栈：
+This project uses modern Infrastructure as Code (IaC) approach to automatically build and deploy a complete monitoring stack:
 
-- **🔍 CloudProber**: 网络探测和Snowflake连接监控
-- **📊 Prometheus**: 时序数据收集和存储  
-- **📈 Grafana**: 数据可视化和告警仪表板
-- **⚡ Lambda**: 飞书告警通知集成
-- **🔔 SNS**: 消息队列服务
+- **🔍 CloudProber**: Network probing and Snowflake connectivity monitoring
+- **📊 Prometheus**: Time-series data collection and storage  
+- **📈 Grafana**: Data visualization and alerting dashboards
+- **⚡ Lambda**: Feishu alert notification integration
+- **🔔 SNS**: Message queue service
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 一键部署（推荐）
+### One-Click Deployment (Recommended)
 
 ```bash
-# 1. 初始化Terraform（首次运行）
+# 1. Initialize Terraform (first time only)
 terraform init
 
-# 2. 一键部署所有资源
+# 2. Deploy all resources with one command
 terraform apply
 
-# 3. 获取访问地址
+# 3. Get access URLs
 terraform output
 ```
 
-### 一键清理
+### One-Click Cleanup
 
 ```bash
-# 销毁所有资源（包括AMI和快照）
+# Destroy all resources (including AMIs and snapshots)
 terraform destroy
 ```
 
-## 🏗️ 架构设计
+## 🏗️ System Architecture
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -54,106 +54,106 @@ terraform destroy
                     └─────────────────┘
 ```
 
-## 🎯 核心功能
+## 🎯 Core Features
 
-### CloudProber 监控能力
-- **Snowflake连接监控**: stage创建、snowsight访问、数据仓库操作
-- **JWT认证支持**: 安全的Snowflake API访问
-- **实时探测**: HTTP/HTTPS、DNS解析性能测试
-- **指标暴露**: Prometheus格式的指标端点 (`:9313/metrics`)
+### CloudProber Monitoring Capabilities
+- **Snowflake Connection Monitoring**: Stage creation, Snowsight access, data warehouse operations
+- **JWT Authentication Support**: Secure Snowflake API access
+- **Real-time Probing**: HTTP/HTTPS, DNS resolution performance testing
+- **Metrics Exposure**: Prometheus-format metrics endpoint (`:9313/metrics`)
 
-### Grafana 可视化仪表板
-- **失败监控面板**:
-  - `stage_creation`: Snowflake stage创建失败监控 (10分钟窗口)
-  - `snowsight`: Snowflake平台访问失败监控 (5分钟窗口)
-- **实时告警**: 自定义阈值告警 (>5失败触发，<1解除)
-- **历史趋势**: 长期性能趋势分析
+### Grafana Visualization Dashboards
+- **Failure Monitoring Panels**:
+  - `stage_creation`: Snowflake stage creation failure monitoring (10-minute window)
+  - `snowsight`: Snowflake platform access failure monitoring (5-minute window)
+- **Real-time Alerting**: Custom threshold alerts (trigger >5 failures, resolve <1)
+- **Historical Trends**: Long-term performance trend analysis
 
-### 自动化部署
-- **集成工作流**: Terraform自动管理AMI构建和基础设施部署
-- **版本控制**: 基于文件变更的自动AMI重构建
-- **一键清理**: 自动清理所有资源包括AMI和快照
+### Automated Deployment
+- **Integrated Workflow**: Terraform automatically manages AMI building and infrastructure deployment
+- **Version Control**: Automatic AMI rebuilding based on file changes
+- **One-Click Cleanup**: Automatic cleanup of all resources including AMIs and snapshots
 
-## 📂 项目结构
+## 📂 Project Structure
 
 ```
 snowbridge/
-├── README.md                     # 项目主文档
-├── CLAUDE.md                     # Claude Code使用指南
-├── main.tf                       # 主要基础设施资源
-├── variables.tf                  # Terraform变量定义
-├── outputs.tf                    # 输出变量
-├── terraform.tfvars              # 实际配置值
-├── packer-integration.tf         # Packer与Terraform集成
+├── README.md                     # Main project documentation
+├── CLAUDE.md                     # Claude Code usage guide
+├── main.tf                       # Main infrastructure resources
+├── variables.tf                  # Terraform variable definitions
+├── outputs.tf                    # Output variables
+├── terraform.tfvars              # Actual configuration values
+├── packer-integration.tf         # Packer and Terraform integration
 │
-├── packer/                       # AMI构建配置
+├── packer/                       # AMI build configurations
 │   ├── cloudprober/              # CloudProber AMI
 │   │   ├── README.md
 │   │   ├── cloudprober.pkr.hcl
 │   │   ├── variables.pkrvars.hcl
-│   │   ├── install-*.sh          # 安装脚本
-│   │   ├── binaries/             # 本地二进制文件
-│   │   └── cloudprober-config/   # 配置和脚本
-│   │       └── shellforcloudprober/  # Snowflake探测脚本
+│   │   ├── install-*.sh          # Installation scripts
+│   │   ├── binaries/             # Local binary files
+│   │   └── cloudprober-config/   # Configuration and scripts
+│   │       └── shellforcloudprober/  # Snowflake probe scripts
 │   │
 │   └── prometheus_grafana/       # Prometheus+Grafana AMI
 │       ├── README.md
 │       ├── prometheus_grafana.pkr.hcl
-│       ├── install-*.sh          # 安装脚本
-│       ├── config/               # 服务配置
-│       └── grafana-dashboards/   # 监控仪表板
+│       ├── install-*.sh          # Installation scripts
+│       ├── config/               # Service configurations
+│       └── grafana-dashboards/   # Monitoring dashboards
 │
-├── lambda/                       # Lambda函数
-│   └── feishu_alert.zip          # 飞书告警集成
+├── lambda/                       # Lambda functions
+│   └── feishu_alert.zip          # Feishu alert integration
 │
-└── key-pairs/                    # SSH密钥对
+└── key-pairs/                    # SSH key pairs
     ├── cloudprober.pem
     └── prometheus_grafana.pem
 ```
 
-## 🔧 配置要求
+## 🔧 Configuration Requirements
 
-### 环境准备
-1. **AWS CLI**: 配置中国区域访问权限
+### Environment Setup
+1. **AWS CLI**: Configure access permissions for China region
 2. **Terraform**: >= 1.0
 3. **Packer**: >= 1.7
-4. **SSH密钥对**: 放置在`key-pairs/`目录
+4. **SSH Key Pairs**: Place in `key-pairs/` directory
 
-### 必需文件
-- `terraform.tfvars`: AWS配置和实例参数
-- `packer/cloudprober/binaries/cloudprober-tip-linux-x86_64.zip`: CloudProber二进制文件
-- `packer/cloudprober/cloudprober-config/shellforcloudprober/rsa_key.pem`: Snowflake JWT密钥
+### Required Files
+- `terraform.tfvars`: AWS configuration and instance parameters
+- `packer/cloudprober/binaries/cloudprober-tip-linux-x86_64.zip`: CloudProber binary
+- `packer/cloudprober/cloudprober-config/shellforcloudprober/rsa_key.pem`: Snowflake JWT key
 
-### AWS权限要求
-- EC2: 实例管理、AMI操作、安全组配置
-- Lambda: 函数创建和执行
-- SNS: 主题和订阅管理
-- IAM: 角色和策略管理
+### AWS Permissions Required
+- EC2: Instance management, AMI operations, security group configuration
+- Lambda: Function creation and execution
+- SNS: Topic and subscription management
+- IAM: Role and policy management
 
-## 🌐 部署后访问
+## 🌐 Post-Deployment Access
 
-### CloudProber监控
+### CloudProber Monitoring
 ```bash
-# Web状态界面
+# Web status interface
 http://<cloudprober-ip>:9313/status
 
-# Prometheus指标
+# Prometheus metrics
 http://<cloudprober-ip>:9313/metrics
 ```
 
-### Grafana仪表板
+### Grafana Dashboards
 ```bash
-# Grafana Web界面
+# Grafana Web interface
 http://<prometheus-grafana-ip>:3000
-# 默认登录: admin/admin
+# Default login: admin/admin
 
-# Prometheus Web界面  
+# Prometheus Web interface  
 http://<prometheus-grafana-ip>:9090
 ```
 
-## 🛠️ 高级用法
+## 🛠️ Advanced Usage
 
-### 手动AMI构建
+### Manual AMI Building
 ```bash
 # CloudProber AMI
 cd packer/cloudprober
@@ -164,62 +164,62 @@ cd packer/prometheus_grafana
 packer build -var-file="variables.pkrvars.hcl" prometheus_grafana.pkr.hcl
 ```
 
-### 强制AMI重建
+### Force AMI Rebuild
 ```bash
-# 标记资源需要重建
+# Mark resource for rebuild
 terraform taint null_resource.packer_build
 terraform apply
 ```
 
-### 故障排除
+### Troubleshooting
 ```bash
-# 检查CloudProber服务
+# Check CloudProber service
 ssh -i key-pairs/cloudprober.pem ec2-user@<cloudprober-ip>
 sudo systemctl status cloudprober
 sudo journalctl -u cloudprober -f
 
-# 检查Grafana服务
+# Check Grafana service
 ssh -i key-pairs/prometheus_grafana.pem ec2-user@<grafana-ip>
 sudo systemctl status grafana-server
 ```
 
-## 📊 监控指标
+## 📊 Monitoring Metrics
 
-### CloudProber核心指标
-- `cloudprober_success`: 探测成功率
-- `cloudprober_total`: 探测总数
-- `failure{probe="stage_creation"}`: Snowflake Stage创建失败数
-- `failure{probe="snowsight"}`: Snowflake Web访问失败数
+### CloudProber Core Metrics
+- `cloudprober_success`: Probe success rate
+- `cloudprober_total`: Total probe count
+- `failure{probe="stage_creation"}`: Snowflake Stage creation failures
+- `failure{probe="snowsight"}`: Snowflake Web access failures
 
-### 告警规则
-- **Stage创建告警**: `floor(increase(failure{probe="stage_creation"}[10m])) > 5`
-- **Snowsight访问告警**: `floor(increase(failure{probe="snowsight"}[5m])) > 5`
+### Alert Rules
+- **Stage Creation Alert**: `floor(increase(failure{probe="stage_creation"}[10m])) > 5`
+- **Snowsight Access Alert**: `floor(increase(failure{probe="snowsight"}[5m])) > 5`
 
-## 🔒 安全考虑
+## 🔒 Security Considerations
 
-- **网络访问**: 当前配置允许0.0.0.0/0访问，生产环境建议限制IP范围
-- **密钥管理**: SSH密钥和JWT密钥需要妥善保管
-- **IAM权限**: 遵循最小权限原则
-- **数据传输**: 建议启用HTTPS和加密传输
+- **Network Access**: Current configuration allows 0.0.0.0/0 access, consider restricting IP ranges in production
+- **Key Management**: SSH keys and JWT keys require proper safekeeping
+- **IAM Permissions**: Follow principle of least privilege
+- **Data Transmission**: Recommend enabling HTTPS and encrypted transmission
 
-## 🤝 贡献指南
+## 🤝 Contributing
 
-1. Fork本仓库
-2. 创建功能分支: `git checkout -b feature/new-feature`
-3. 提交更改: `git commit -am 'Add new feature'`
-4. 推送分支: `git push origin feature/new-feature`
-5. 创建Pull Request
+1. Fork this repository
+2. Create feature branch: `git checkout -b feature/new-feature`
+3. Commit changes: `git commit -am 'Add new feature'`
+4. Push branch: `git push origin feature/new-feature`
+5. Create Pull Request
 
-## 📜 许可证
+## 📜 License
 
-本项目基于MIT许可证开源。详见[LICENSE](LICENSE)文件。
+This project is open source under the MIT License. See [LICENSE](LICENSE) file for details.
 
-## 📞 支持与反馈
+## 📞 Support & Feedback
 
-- **Issue跟踪**: [GitHub Issues](https://github.com/your-username/snowbridge/issues)
-- **文档**: 查看`CLAUDE.md`获取详细技术文档
-- **最佳实践**: 参考各子目录的README文件
+- **Issue Tracking**: [GitHub Issues](https://github.com/Haolei96/jenkinstest/issues)
+- **Documentation**: Check `CLAUDE.md` for detailed technical documentation
+- **Best Practices**: Refer to README files in subdirectories
 
 ---
 
-⭐ 如果这个项目对你有帮助，请给个Star支持！
+⭐ If this project helps you, please give it a Star for support!
