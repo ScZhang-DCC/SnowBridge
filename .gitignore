@@ -23,3 +23,6 @@ Thumbs.db
 
 # BFG-Cleaner report files
 ..bfg-report/
+
+# Claude Code project instructions
+CLAUDE.md
